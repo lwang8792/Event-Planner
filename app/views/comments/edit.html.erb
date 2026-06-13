@@ -1,0 +1,24 @@
+<h1>Edit Comment</h1>
+
+<%= form_with(model: @comment) do |form| %>
+  <% if @comment.errors.any? %>
+    <div style="color: red">
+      <ul>
+        <% @comment.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p>
+    <%= form.label :body, "Comment" %><br>
+    <%= form.text_area :body %>
+  </p>
+
+  <%= form.submit "Update Comment" %>
+<% end %>
+
+<br>
+
+<%= link_to "Back to event", event_path(@comment.event) %>

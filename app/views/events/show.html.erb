@@ -1,0 +1,89 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
+
+<%= render @event %>
+
+<hr>
+
+<h3>Attendees: <%= @event.registrations.count %></h3>
+
+<% @event.users.each do |user| %>
+  <p><%= user.name %></p>
+<% end %>
+
+<% if current_user %>
+  <% registration = current_user.registrations.find_by(event: @event) %>
+
+  <% if registration %>
+    <%= button_to "Cancel Registration",
+                  registration_path(registration),
+                  method: :delete %>
+  <% else %>
+    <%= button_to "Register for Event",
+                  event_registrations_path(@event),
+                  method: :post %>
+  <% end %>
+<% end %>
+
+<hr>
+
+<h3>Comments</h3>
+
+<% @event.comments.each do |comment| %>
+  <p>
+    <strong><%= comment.user.name %>:</strong>
+    <%= comment.body %>
+  </p>
+
+  <% if current_user == comment.user %>
+    <p>
+      <%= link_to "Edit Comment",
+                  edit_comment_path(comment),
+                  class: "button-link button-orange" %>
+
+      <%= button_to "Delete Comment",
+                    comment_path(comment),
+                    method: :delete,
+                    class: "button-red",
+                    form: { style: "display:inline;" } %>
+    </p>
+  <% end %>
+<% end %>
+
+<% if current_user %>
+  <div style="margin-left: 60px;">
+    <h4>Add a Comment</h4>
+
+    <%= form_with model: [@event, Comment.new] do |form| %>
+      <p>
+        <%= form.text_area :body %>
+      </p>
+
+      <%= form.submit "Post Comment" %>
+    <% end %>
+  </div>
+<% else %>
+  <p>Please log in to comment.</p>
+<% end %>
+
+<hr>
+
+<% if current_user == @event.user %>
+  <div style="margin-top: 20px;">
+    <%= link_to "Edit Event",
+                edit_event_path(@event),
+                class: "button-link button-orange" %>
+
+    <%= button_to "Delete Event",
+                  @event,
+                  method: :delete,
+                  class: "button-red",
+                  form: { style: "display:inline;" } %>
+  </div>
+<% end %>
+
+<div style="margin-top: 35px;">
+  <%= link_to "Back to Events",
+              events_path,
+              class: "button-link button-blue" %>
+</div>

@@ -1,0 +1,51 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
+
+<h1>Events</h1>
+
+<% if current_user %>
+  <%= link_to "New Event",
+              new_event_path,
+              class: "button-link button-indented" %>
+<% else %>
+  <p class="login-message">
+    Please log in to create and register for events.
+  </p>
+
+  <%= link_to "Login",
+              login_path,
+              class: "button-link button-red button-indented" %>
+<% end %>
+
+<h3>Filter by Category</h3>
+
+<%= form_with url: events_path, method: :get do |form| %>
+  <%= form.collection_select :category_id,
+                             @categories,
+                             :id,
+                             :name,
+                             { prompt: "All Categories", selected: params[:category_id] },
+                             {} %>
+
+  <%= form.submit "Filter" %>
+<% end %>
+
+<br>
+
+<%= link_to "Show All Events",
+            events_path,
+            class: "button-link button-teal button-indented" %>
+
+<hr>
+
+<div id="events">
+  <% @events.each do |event| %>
+    <%= render event %>
+    <p>
+    <%= link_to "Show Event",
+                event,
+                class: "button-link button-blue" %>
+    </p>
+    <hr>
+  <% end %>
+</div>

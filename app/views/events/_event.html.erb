@@ -1,0 +1,54 @@
+<div id="<%= dom_id event %>">
+
+  <% if event.category.name == "Academic" %>
+    <%= image_tag "studysession.jpg", class: "event-image" %>
+  <% elsif event.category.name == "Career" %>
+    <%= image_tag "careerfair.jpg", class: "event-image" %>
+  <% elsif event.category.name == "Social" %>
+    <%= image_tag "movienight.jpg", class: "event-image" %>
+  <% elsif event.category.name == "Sports" %>
+    <%= image_tag "basketball.jpg", class: "event-image" %>
+  <% end %>
+
+  <h2><%= event.title %></h2>
+
+  <div>
+    <strong>Description:</strong>
+    <%= event.description %>
+  </div>
+
+  <div>
+    <strong>Location:</strong>
+    <%= event.location %>
+  </div>
+
+  <div>
+    <strong>Event date:</strong>
+    <%= event.event_date %>
+  </div>
+
+  <div>
+    <strong>Start time:</strong>
+    <%= event.start_time.strftime("%I:%M %p") if event.start_time %>
+  </div>
+
+  <div>
+    <strong>End time:</strong>
+    <%= event.end_time.strftime("%I:%M %p") if event.end_time %>
+  </div>
+
+  <div>
+    <strong>Capacity:</strong>
+    <%= event.capacity %>
+  </div>
+
+  <div>
+    <strong>Created by:</strong>
+    <%= event.user.name if event.user %>
+  </div>
+
+  <div>
+    <strong>Category:</strong>
+    <%= event.category.name if event.category %>
+  </div>
+</div>

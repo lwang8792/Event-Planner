@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  description: MyText
+  location: MyString
+  event_date: 2026-06-11
+  start_time: 2026-06-11 23:28:15
+  end_time: 2026-06-11 23:28:15
+  capacity: 1
+  user: one
+  category: one
+
+two:
+  title: MyString
+  description: MyText
+  location: MyString
+  event_date: 2026-06-11
+  start_time: 2026-06-11 23:28:15
+  end_time: 2026-06-11 23:28:15
+  capacity: 1
+  user: two
+  category: two
