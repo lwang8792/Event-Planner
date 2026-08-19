@@ -1,4 +1,4 @@
-# Event Planner
+# CampusBuzz
 
 ## Project Description
 
